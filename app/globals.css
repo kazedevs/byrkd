@@ -1,26 +1,156 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111111;
+  --muted: #6b6b6b;
+  --border: #e8e8e8;
+  --accent: #111111;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
+  --font-serif: Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*, *::before, *::after {
+  box-sizing: border-box;
 }
+
+code[data-language] {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* rehype-pretty-code: code block figure wrapper */
+figure[data-rehype-pretty-code-figure] {
+  margin: 1.5rem 0;
+}
+
+figure[data-rehype-pretty-code-figure] pre {
+  background-color: #f8f8f8 !important;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+figure[data-rehype-pretty-code-figure] code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+figure[data-rehype-pretty-code-figure] code [data-line] {
+  display: block;
+}
+
+figure[data-rehype-pretty-code-figure] code [data-highlighted-line] {
+  background-color: rgba(0, 0, 0, 0.05);
+  margin: 0 -1.25rem;
+  padding: 0 1.25rem;
+}
+
+/* Code title bar (e.g. ```tsx title="app.tsx") */
+figcaption[data-rehype-pretty-code-title] {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  background-color: #f0f0f0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 0.25rem 0.25rem 0 0;
+  padding: 0.5rem 1.25rem;
+}
+
+figcaption[data-rehype-pretty-code-title] + pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.prose {
+  max-width: 100%;
+  color: var(--foreground);
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+
+.prose p {
+  line-height: 1.85;
+  font-size: 1.075rem;
+  letter-spacing: 0.01em;
+  margin-bottom: 1.6rem;
+  color: var(--foreground);
+}
+
+.prose a {
+  color: var(--foreground);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.2s ease;
+}
+
+.prose a:hover {
+  opacity: 0.5;
+}
+
+.prose pre {
+  background-color: #f8f8f8 !important;
+  color: #111111 !important;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.prose code:not(pre code) {
+  background-color: #f4f4f4;
+  color: var(--foreground);
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.2rem;
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  border: 1px solid var(--border);
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--foreground);
+  padding-left: 1.25rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.prose hr {
+  border-color: var(--border);
 }
